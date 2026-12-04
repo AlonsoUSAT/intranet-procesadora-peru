@@ -7,10 +7,11 @@ agroindustrial, con reportes de avance, tiempo por conteo e incidencias.
 
 <p align="center"><b><a href="https://youtu.be/w3HSixlCdi0">▶ Ver la demo en YouTube</a></b> ·
 <a href="https://alonsousat.github.io/intranet-procesadora-peru">Sitio desplegado</a> (requiere credenciales de la empresa) ·
-<a href="docs/Manual%20de%20usuario%20-%20Web%20e%20Intranet.pdf">Manual de usuario</a></p>
+<a href="docs/Manual%20de%20usuario%20-%20Web%20e%20Intranet.pdf">Manual de usuario</a> ·
+<a href="docs/Presentacion%20Procesadora%20Peru.pdf">Presentación del proyecto</a></p>
 
-**Mi rol:** desarrollé esta intranet y el [sitio web corporativo](https://github.com/AlonsoUSAT/web-procesadora-peru),
-y coordiné al equipo de 25 desarrolladores que construyó el ecosistema completo (app Android, intranet y web).
+**Mi rol:** fui uno de los 3 líderes técnicos de un equipo de 25 desarrolladores, a cargo del frente web:
+desarrollé esta intranet y el [sitio web corporativo](https://github.com/AlonsoUSAT/web-procesadora-peru).
 
 ## El problema
 
@@ -23,14 +24,17 @@ esta intranet para la oficina, ambas sobre la API oficial de la empresa.
 - La app de inventario la usan **más de 100 operarios** en **más de 20 almacenes**.
 - Redujo el tiempo de toma de inventario en **más de 40 %** frente a las hojas Excel.
 - La intranet muestra cada conteo sobre el mapa y se actualiza sola **cada 15 segundos**.
+- La Pedidos App (requerimientos internos de insumos) se entregó con **776 pruebas automáticas** y **19 servicios
+  de la API** integrados.
 
 ## Arquitectura
 
 ```
- App Android (offline-first)          API REST oficial                  Intranet GIS (este repo)
- operarios en los almacenes   ──►   api.procesadoraperu.com    ◄──   supervisión en la oficina
-                                    JWT · integra el ERP Nisira        mapa · reportes · incidencias
-                                    (productos, stock, sucursales)
+ App Android de inventario ──┐
+ (offline-first, operarios)  │        API REST oficial                  Intranet GIS (este repo)
+                             ├──►   api.procesadoraperu.com    ◄──   supervisión en la oficina
+ Pedidos App (Android)     ──┘      JWT · integra el ERP Nisira        mapa · reportes · incidencias
+ (requerimientos de insumos)        (productos, stock, sucursales)
 
  Sitio web corporativo (React + Vite) — público, en Vercel
 ```
@@ -95,16 +99,29 @@ intranet-procesadora-peru/
 │   └── reporte-*.js        # Lógica de cada reporte
 ├── css/                    # Estilos por página
 ├── assets/leaflet/         # Leaflet local
-└── docs/                   # Manual de usuario
+└── docs/                   # Manual de usuario, presentación y capturas
 ```
 
 ## El ecosistema completo
 
+Cuatro sistemas, cada uno con su líder técnico. El frente web (intranet y sitio corporativo) estuvo a mi cargo.
+
 | Sistema | Usuarios | Repositorio |
 |---|---|---|
 | App Android de inventario (offline-first) | Operarios en los almacenes | Privado (código de la empresa) |
+| Pedidos App (Android) | Áreas que piden insumos y almacén | Privado (código de la empresa) |
 | **Intranet GIS** | Supervisión | Este repositorio · [sitio](https://alonsousat.github.io/intranet-procesadora-peru) |
-| Sitio web corporativo | Público | [web-procesadora-peru](https://github.com/AlonsoUSAT/web-procesadora-peru) · [sitio](https://web-procesadora-peru.vercel.app) |
+| **Sitio web corporativo** | Público | [web-procesadora-peru](https://github.com/AlonsoUSAT/web-procesadora-peru) · [sitio](https://web-procesadora-peru.vercel.app) |
+
+### En imágenes
+
+| Sitio web corporativo | App de inventario: sucursal y almacén |
+|---|---|
+| ![Sitio web corporativo de Procesadora Perú](docs/capturas/web-corporativo.png) | ![App de inventario: selección de sucursal y almacén](docs/capturas/app-inventario-sucursal.png) |
+| **App de inventario: registrar un conteo** | **Pedidos App: requerimiento de insumos** |
+| ![App de inventario: registro de un conteo sin conexión](docs/capturas/app-inventario-conteo.png) | ![Pedidos App: nuevo requerimiento, confirmación y mis pedidos](docs/capturas/pedidos-app.png) |
+
+Más detalle en la [presentación del proyecto](docs/Presentacion%20Procesadora%20Peru.pdf) (19 diapositivas).
 
 ## Autor
 
